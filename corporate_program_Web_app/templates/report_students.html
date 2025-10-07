@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="report-container">
+    <h2 class="report-title">Enrollment Report</h2>
+    <p class="report-subtitle">View all students enrolled in each course section for a selected cohort.</p>
+
+    <form method="GET" class="form-box">
+        <label for="cohort">Select Cohort:</label>
+        <select name="cohort" onchange="this.form.submit()" {% if not cohorts %}disabled{% endif %}>
+            {% if cohorts %}
+                <option value="" disabled {% if not request.args.get('cohort') %}selected{% endif %}>Select Cohort</option>
+                {% for c in cohorts %}
+                    <option value="{{ c }}" {% if request.args.get('cohort') == c %}selected{% endif %}>{{ c }}</option>
+                {% endfor %}
+            {% else %}
+                <option>No cohorts found. Please add a cohort first.</option>
+            {% endif %}
+        </select>
+    </form>
+
+    {% if report is none %}
+        <p class="no-data">Please select a cohort to view the enrollment report.</p>
+    {% elif report|length == 0 %}
+        <p class="no-data">No enrollment data available for this cohort.</p>
+    {% else %}
+        {% for course, students in report.items() %}
+            <h3 class="report-course">{{ course }}</h3>
+            <div class="table-container">
+                <table>
+                    <tr>
+                        <th>Section #</th>
+                        <th>Student Name</th>
+                        <th>Email</th>
+                        <th>Employee ID</th>
+                    </tr>
+                    {% for s in students %}
+                    <tr>
+                        <td>{{ s.section_number }}</td>
+                        <td>{{ s.student_name }}</td>
+                        <td>{{ s.email }}</td>
+                        <td>{{ s.employee_id }}</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+        {% endfor %}
+    {% endif %}
+</div>
+{% endblock %}

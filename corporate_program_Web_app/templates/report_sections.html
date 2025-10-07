@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="report-container">
+    <h2 class="report-title">Section Report</h2>
+    <p class="report-subtitle">View the number of students in each section for a selected cohort.</p>
+
+    <form method="GET" class="form-box">
+        <label for="cohort">Select Cohort:</label>
+        <select name="cohort" onchange="this.form.submit()">
+            <option value="" disabled {% if not selected_cohort %}selected{% endif %}>Select Cohort</option>
+            {% for cohort in cohorts %}
+            <option value="{{ cohort }}" {% if selected_cohort == cohort %}selected{% endif %}>{{ cohort }}</option>
+            {% endfor %}
+        </select>
+    </form>
+
+    {% if report %}
+        {% for course, sections in report.items() %}
+        <h3 class="report-course">{{ course }}</h3>
+        <div class="table-container">
+            <table>
+                <tr>
+                    <th>Section #</th>
+                    <th>Students</th>
+                </tr>
+                {% for section in sections %}
+                <tr>
+                    <td>{{ section.section_number }}</td>
+                    <td>{{ section.num_students }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+        {% endfor %}
+    {% else %}
+        {% if selected_cohort %}
+        <p class="no-data">No data available for this cohort.</p>
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}

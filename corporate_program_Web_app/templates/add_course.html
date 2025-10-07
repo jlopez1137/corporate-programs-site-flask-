@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="dashboard">
+  <h2 class="report-title">Add Course</h2>
+  <p class="report-subtitle">Upload a text file to add new courses to a selected cohort.</p>
+
+  {% if not cohorts %}
+    <div class="no-data">
+      <strong>No cohorts available.</strong><br>
+      <a href="{{ url_for('manage_cohorts') }}">Click here to create a cohort first.</a>
+    </div>
+  {% else %}
+    <form method="POST" enctype="multipart/form-data" class="form-box">
+      <label for="cohort">Select Cohort:</label>
+      <select name="cohort" required>
+        <option value="" disabled selected>Select a Cohort</option>
+        {% for c in cohorts %}
+          <option value="{{ c }}">{{ c }}</option>
+        {% endfor %}
+      </select>
+
+      <label for="course_file">Upload Course File (.txt):</label>
+      <input type="file" name="course_file" accept=".txt" required>
+
+      <button type="submit">Upload Courses</button>
+    </form>
+  {% endif %}
+
+  {% if message %}
+    <p class="success">{{ message }}</p>
+  {% endif %}
+</div>
+{% endblock %}

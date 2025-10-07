@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CohortPro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header>
+        <div class="logo">CohortPro</div>
+        {% if request.endpoint != 'index' %}
+       <nav>
+    <a href="{{ url_for('index') }}" class="{{ 'active' if request.endpoint == 'index' else '' }}">Home</a>
+    <a href="{{ url_for('add_course') }}" class="{{ 'active' if request.endpoint == 'add_course' else '' }}">Add Course</a>
+    <a href="{{ url_for('enroll_students') }}" class="{{ 'active' if request.endpoint == 'enroll_students' else '' }}">Enroll Students</a>
+    <a href="{{ url_for('report_sections') }}" class="{{ 'active' if request.endpoint == 'report_sections' else '' }}">Section Report</a>
+    <a href="{{ url_for('report_students') }}" class="{{ 'active' if request.endpoint == 'report_students' else '' }}">Enrollment Report</a>
+    <a href="{{ url_for('manage_cohorts') }}" class="{{ 'active' if request.endpoint == 'manage_cohorts' else '' }}">Cohort Management</a>
+</nav>
+
+        {% endif %}
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

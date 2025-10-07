@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="dashboard">
+  <h1>Welcome to CohortPro</h1>
+  <p class="tagline">Corporate Program Management Portal</p>
+
+
+  <div class="card-container">
+    <a href="{{ url_for('add_course') }}" class="card">
+      <h3>Add Course</h3>
+      <p>Upload a text file to add new courses.</p>
+    </a>
+
+    <a href="{{ url_for('enroll_students') }}" class="card">
+      <h3>Enroll Students</h3>
+      <p>Upload student CSV and associate it with a cohort.</p>
+    </a>
+
+    <a href="{{ url_for('report_sections') }}" class="card">
+      <h3>Section Report</h3>
+      <p>View course sections and student counts per section.</p>
+    </a>
+
+    <a href="{{ url_for('report_students') }}" class="card">
+      <h3>Enrollment Report</h3>
+      <p>View all students enrolled in each course section.</p>
+    </a>
+
+    <a href="{{ url_for('manage_cohorts') }}" class="card">
+      <h3>Cohort Management</h3>
+      <p>View, add, or manage available cohorts.</p>
+    </a>
+  </div>
+</div>
+{% endblock %}

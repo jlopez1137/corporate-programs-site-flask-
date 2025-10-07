@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="enroll-container">
+    <h2>Enroll Students to a Cohort</h2>
+    <p class="enroll-subtitle">Upload a Student CSV to enroll students into cohort sections.</p>
+
+    {% if message %}
+    <div class="success-message">{{ message }}</div>
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data" class="form-box">
+        <label for="cohort">Select Cohort:</label>
+        <select name="cohort" required {% if not cohorts %}disabled{% endif %}>
+            {% if cohorts %}
+                <option value="" disabled selected>Select Cohort</option>
+                {% for c in cohorts %}
+                    <option value="{{ c }}">{{ c }}</option>
+                {% endfor %}
+            {% else %}
+                <option>No cohorts found. Please add a cohort first.</option>
+            {% endif %}
+        </select>
+
+        <label>Upload Student CSV:</label>
+        <input type="file" name="student_file" accept=".csv" required>
+
+        <button type="submit" class="btn-enroll">Upload & Enroll</button>
+    </form>
+</div>
+{% endblock %}

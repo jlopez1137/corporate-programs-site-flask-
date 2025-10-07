@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="report-container">
+    <h2 class="report-title">Cohort Management</h2>
+    <p class="report-subtitle">Add new cohorts and view all existing cohorts.</p>
+
+    <!-- Add Cohort Form -->
+    <form method="POST" class="form-box">
+        <label for="cohort_name">New Cohort Name:</label>
+        <input type="text" name="cohort_name" placeholder="Enter cohort name" required>
+        <button type="submit" class="btn-enroll">Add Cohort</button>
+    </form>
+
+    <h3 style="margin-top: 30px; color:#283593;">Existing Cohorts</h3>
+    {% if cohorts and cohorts|length > 0 %}
+        <div class="table-container">
+            <table>
+                <tr><th>ID</th><th>Cohort Name</th></tr>
+                {% for c in cohorts %}
+                <tr>
+                    <td>{{ c[0] }}</td>
+                    <td>{{ c[1] }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    {% else %}
+        <p class="no-data">No cohorts found. Add a new cohort above.</p>
+    {% endif %}
+</div>
+{% endblock %}
